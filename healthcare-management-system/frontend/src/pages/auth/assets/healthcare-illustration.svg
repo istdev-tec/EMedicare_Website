@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Roboto, Arial, sans-serif">
+  <title>Connected healthcare</title>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#9df9ec" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#9df9ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e1ffff" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#80d7d5" stop-opacity=".035"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e3ffff" stop-opacity=".8"/>
+      <stop offset=".52" stop-color="#b0f2ed" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#b0f2ed" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="heart" x1=".15" y1="0" x2=".83" y2="1">
+      <stop stop-color="#f2ffff"/>
+      <stop offset=".48" stop-color="#b9f3ed"/>
+      <stop offset="1" stop-color="#71ccc9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#408f9c"/>
+      <stop offset="1" stop-color="#205d70"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ecffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ecffff"/>
+      <stop offset="1" stop-color="#ecffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="160%" height="190%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#082f40" flood-opacity=".35"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .heartbeat { transform-origin:220px 146px; animation:beat 3.2s ease-in-out infinite; }
+    .wave { transform-origin:220px 146px; animation:wave 3.2s ease-out infinite; }
+    .wave.second { animation-delay:1.6s; }
+    .orbit { transform-origin:220px 146px; animation:orbit 22s linear infinite; }
+    .orbit.reverse { animation:orbit 30s linear infinite reverse; }
+    .trace { animation:trace 3.2s linear infinite; }
+    .card-a { animation:float 5.8s ease-in-out infinite; }
+    .card-b { animation:float 6.6s ease-in-out -2.7s infinite; }
+    .signal { animation:signal 3.2s ease-in-out infinite; }
+    @keyframes beat { 0%, 100% {transform:scale(1)} 11% {transform:scale(1.055)} 21% {transform:scale(1)} 29% {transform:scale(1.027)} 40% {transform:scale(1)} }
+    @keyframes wave { 0% {transform:scale(.78);opacity:.65} 72%,100% {transform:scale(1.48);opacity:0} }
+    @keyframes orbit { to {transform:rotate(360deg)} }
+    @keyframes trace { from {stroke-dashoffset:100} to {stroke-dashoffset:0} }
+    @keyframes float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-7px)} }
+    @keyframes signal { 0%,100% {opacity:.55} 30% {opacity:1} 65% {opacity:.75} }
+    @media (prefers-reduced-motion: reduce) {
+      .heartbeat,.wave,.orbit,.orbit.reverse,.trace,.card-a,.card-b,.signal {animation:none}
+      .wave,.trace {opacity:0}
+    }
+  </style>
+  <!-- The transparent artwork sits on the existing teal login panel. -->
+  <circle cx="220" cy="146" r="146" fill="url(#halo)"/>
+  <g fill="none" stroke="#c9faf4">
+    <circle cx="220" cy="146" r="125" stroke-opacity=".17" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <circle cx="220" cy="146" r="105" stroke-opacity=".21"/>
+    <circle cx="220" cy="146" r="87" stroke-opacity=".11"/>
+    <circle class="wave" cx="220" cy="146" r="84" stroke="#a7f4e8" stroke-width="1.4" opacity=".45"/>
+    <circle class="wave second" cx="220" cy="146" r="84" stroke="#a7f4e8" stroke-width="1.1" opacity=".25"/>
+    <path d="M95 146 A125 125 0 0 1 150 42 M345 146 A125 125 0 0 1 290 250" stroke-opacity=".46" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g class="orbit">
+    <circle cx="220" cy="21" r="3.5" fill="#d1fff5" filter="url(#glow)"/>
+    <circle cx="220" cy="271" r="2.3" fill="#bcf1ee" opacity=".8"/>
+  </g>
+  <g class="orbit reverse">
+    <circle cx="325" cy="146" r="3" fill="#b3f1e8"/>
+    <circle cx="115" cy="146" r="2" fill="#e4ffff" opacity=".65"/>
+  </g>
+  <!-- Central heart medallion -->
+  <circle cx="220" cy="146" r="76" fill="url(#disc)" stroke="url(#rim)" stroke-width="1.5"/>
+  <circle cx="220" cy="146" r="69" fill="none" stroke="#d4fff9" stroke-opacity=".16"/>
+  <g class="heartbeat">
+    <path d="M220 193 C210 185 169 159 169 131 C169 108 194 96 213 112 L220 119 L227 112 C246 96 271 108 271 131 C271 159 230 185 220 193Z" fill="url(#heart)" stroke="#e4ffff" stroke-opacity=".65" stroke-width=".8" filter="url(#shadow)"/>
+    <path d="M151 148 H188 L198 135 L209 162 L222 122 L235 155 L245 148 H289" fill="none" stroke="#17596a" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="trace" d="M151 148 H188 L198 135 L209 162 L222 122 L235 155 L245 148 H289" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 87" filter="url(#glow)"/>
+  </g>
+  <!-- Fine connectors run behind the two feature cards. -->
+  <g fill="none" stroke="#b6eae9" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round">
+    <path d="M133 99 H145 Q151 99 155 105 L163 116"/>
+    <path d="M277 177 L288 195 Q292 201 300 201 H313"/>
+  </g>
+  <g fill="#b6f4ed">
+    <circle cx="163" cy="116" r="2.4"/>
+    <circle cx="277" cy="177" r="2.4"/>
+  </g>
+  <!-- Appointments -->
+  <g class="card-a">
+    <g filter="url(#shadow)">
+      <rect x="14" y="43" width="140" height="60" rx="13" fill="url(#glass)" stroke="#c5f9f6" stroke-opacity=".43"/>
+      <rect x="25" y="55" width="36" height="36" rx="10" fill="#c5f9f6" fill-opacity=".14"/>
+      <g fill="none" stroke="#dcfffb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="33" y="65" width="20" height="18" rx="3"/>
+        <path d="M33 71H53 M38 62V68 M48 62V68 M38 77L42 80L48 74"/>
+      </g>
+      <text x="69" y="69" fill="#f2ffff" font-weight="700" font-size="11">Appointments</text>
+      <text x="69" y="82" fill="#c8eaed" font-size="9">Made simpler</text>
+    </g>
+  </g>
+  <!-- Clinic connection -->
+  <g class="card-b">
+    <g filter="url(#shadow)">
+      <rect x="286" y="194" width="140" height="60" rx="13" fill="url(#glass)" stroke="#c5f9f6" stroke-opacity=".43"/>
+      <rect x="297" y="206" width="36" height="36" rx="10" fill="#c5f9f6" fill-opacity=".14"/>
+      <g fill="none" stroke="#dcfffb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M305 234V216Q305 214 307 214H323Q325 214 325 216V234 M303 234H327 M312 234V229H318V234 M315 217V225 M311 221H319"/>
+      </g>
+      <text x="341" y="220" fill="#f2ffff" font-weight="700" font-size="11">Your clinic</text>
+      <text x="341" y="233" fill="#c8eaed" font-size="9">Connected care</text>
+      <circle class="signal" cx="414" cy="206" r="3" fill="#a9f1d7"/>
+    </g>
+  </g>
+  <g stroke="#c9f8f2" stroke-width="1.2" stroke-linecap="round" opacity=".55">
+    <path d="M61 179v8m-4-4h8 M372 65v8m-4-4h8 M158 247v6m-3-3h6"/>
+  </g>
+  <g fill="#d5fff9" opacity=".6"><circle cx="88" cy="128" r="1.8"/><circle cx="355" cy="128" r="2"/><circle cx="269" cy="40" r="1.7"/></g>
+</svg>

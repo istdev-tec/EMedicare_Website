@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" overflow="hidden" aria-hidden="true">
+  <title>EMedicare animated authentication background</title>
+  <desc>Slowly rotating healthcare icons and soft sonar waves on a deep teal background.</desc>
+  <defs>
+    <radialGradient id="background" cx="50%" cy="54%" r="68%">
+      <stop offset="0" stop-color="#2b92a3"/>
+      <stop offset=".44" stop-color="#19596b"/>
+      <stop offset="1" stop-color="#0e3243"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#a3f3f2" stop-opacity=".25"/>
+      <stop offset=".7" stop-color="#a3f3f2" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#a3f3f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e6ffff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#b1e7ec" stop-opacity=".065"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e7ffff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#d5fbff" stop-opacity=".15"/>
+    </linearGradient>
+    <radialGradient id="dotGlow">
+      <stop stop-color="#c9fffb" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#c9fffb" stop-opacity="0"/>
+    </radialGradient>
+    <g id="tile">
+      <rect x="-24" y="-20" width="48" height="48" rx="15" fill="#071f2b" opacity=".13"/>
+      <rect x="-23" y="-23" width="46" height="46" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <path d="M-13 -20 H6" fill="none" stroke="#e8ffff" stroke-opacity=".18" stroke-linecap="round"/>
+    </g>
+    <g id="node"><circle r="13" fill="url(#dotGlow)"/><circle r="3.5" fill="#d0fffc" opacity=".85"/></g>
+    <g id="calendar" class="glyph"><rect x="-10" y="-8" width="20" height="19" rx="3"/><path d="M-10 -2H10 M-5 -11V-5 M5 -11V-5 M-4 4l3 3 5-5"/></g>
+    <g id="heart" class="glyph"><path d="M0 11 -9 2C-17-7-6-15 0-7 6-15 17-7 9 2Z"/><path d="M-8 0h4l2-4 3 7 2-3h5" stroke-width="1.25"/></g>
+    <g id="medical" class="glyph"><rect x="-12" y="-7" width="24" height="17" rx="3"/><path d="M-5 -7v-3q0-2 2-2h6q2 0 2 2v3M0 -3v9M-4.5 1.5h9"/></g>
+    <g id="monitor" class="glyph"><rect x="-12" y="-10" width="24" height="17" rx="3"/><path d="M-9 -1h5l3-5 4 9 2-4h4M0 7v4M-5 11h10"/></g>
+    <g id="vaccine" class="glyph"><path d="M-10 10l5-5M-7 3l4 4 13-13-4-4L-7 3ZM3-9l6 6M6-13l7 7M-1-2l3 3M2-5l3 3"/></g>
+    <g id="hospital" class="glyph"><rect x="-10" y="-11" width="20" height="22" rx="3"/><path d="M0-7v8M-4-3h8M-3 11V5h6v6"/></g>
+  </defs>
+  <style>
+    .glyph { fill:none; stroke:#e9ffff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .ring, .upright, .pulse { transform-origin:0px 0px; transform-box:view-box; }
+    .inner { animation:spin 70s linear infinite; }
+    .inner .upright { animation:spin 70s linear infinite reverse; }
+    .middle { animation:spin 100s linear infinite reverse; }
+    .middle .upright { animation:spin 100s linear infinite; }
+    .outer { animation:spin 150s linear infinite; }
+    .outer .upright { animation:spin 150s linear infinite reverse; }
+    .pulse { opacity:0; animation:sonar 8s ease-out infinite; }
+    .p1 { animation-delay:-1s; }
+    .p2 { animation-delay:-3.67s; }
+    .p3 { animation-delay:-6.33s; }
+    .mobile-rings { display:none; }
+    @keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    @keyframes sonar {
+      0% { transform:scale(.55); opacity:0; }
+      12% { opacity:.48; }
+      100% { transform:scale(2.7); opacity:0; }
+    }
+    @media (max-width:640px) {
+      .desktop-rings { display:none; }
+      .mobile-rings { display:inline; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .ring, .upright, .pulse { animation:none; }
+      .pulse { opacity:0; }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="url(#background)"/>
+  <!-- A one-unit viewport positions the stage at the screen center without stretching circles. -->
+  <svg x="50%" y="54%" width="1" height="1" overflow="visible">
+    <circle r="410" fill="url(#glow)"/>
+    <g fill="none" stroke="#c7f8f6" stroke-width="1.2">
+      <circle class="pulse p1" r="210"/>
+      <circle class="pulse p2" r="210"/>
+      <circle class="pulse p3" r="210"/>
+    </g>
+    <g class="mobile-rings" fill="none" stroke="#d7ffff" stroke-width="1">
+      <circle r="220" opacity=".12" stroke-dasharray="2 8"/>
+      <circle r="330" opacity=".09"/>
+      <circle r="470" opacity=".08" stroke-dasharray="3 12"/>
+    </g>
+    <g class="desktop-rings">
+      <g class="ring inner">
+        <circle r="320" fill="none" stroke="#d8ffff" stroke-opacity="0.18" stroke-dasharray="2 8"/>
+        <circle r="320" fill="none" stroke="#baf9f5" stroke-opacity=".24" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="90.48 914.83" stroke-dashoffset="57.6"/>
+        <g transform="translate(290.018 -135.238)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#calendar"/></g></g>
+        <g transform="translate(-290.018 135.238)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#heart"/></g></g>
+      </g>
+      <g class="ring middle">
+        <circle r="430" fill="none" stroke="#d8ffff" stroke-opacity="0.12"/>
+        <circle r="430" fill="none" stroke="#baf9f5" stroke-opacity=".24" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="121.58 1229.31" stroke-dashoffset="77.4"/>
+        <g transform="translate(246.638 -352.235)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#medical"/></g></g>
+        <g transform="translate(181.726 389.712)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#monitor"/></g></g>
+        <g transform="translate(-428.364 -37.477)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#vaccine"/></g></g>
+      </g>
+      <g class="ring outer">
+        <circle r="550" fill="none" stroke="#d8ffff" stroke-opacity="0.12" stroke-dasharray="2 8"/>
+        <circle r="550" fill="none" stroke="#baf9f5" stroke-opacity=".24" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="155.51 1572.37" stroke-dashoffset="99.0"/>
+        <use xlink:href="#node" transform="translate(188.111 -516.831)"/>
+        <use xlink:href="#node" transform="translate(353.533 421.324)"/>
+        <use xlink:href="#node" transform="translate(-516.831 188.111)"/>
+        <g transform="translate(-275.000 -476.314)"><g class="upright"><use xlink:href="#tile"/><use xlink:href="#hospital"/></g></g>
+      </g>
+    </g>
+  </svg>
+</svg>
